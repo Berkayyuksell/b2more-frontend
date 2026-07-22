@@ -32,7 +32,7 @@ type Row = Record<string, unknown> & {
 };
 
 function getRowKey(row: Row, index: number): string | number {
-  if (row.id != null && row.id !== "") return row.id;
+  if (row.id != null) return row.id;
   if (row.product_id != null) {
     const variation = row.variation_names ? String(row.variation_names) : "";
     return variation
@@ -244,7 +244,7 @@ export function GenericAdminListPage({ moduleKey }: { moduleKey: string }) {
                             )}
                             {mod.hasDelete && mod.deletePermission && mod.api.delete && (
                               <PermissionGate permission={mod.deletePermission}>
-                                <Button variant="ghost" size="icon" onClick={() => handleDelete(row.id)}>
+                                <Button variant="ghost" size="icon" onClick={() => row.id != null && handleDelete(row.id)}>
                                   <Trash2 className="h-4 w-4 text-danger" />
                                 </Button>
                               </PermissionGate>

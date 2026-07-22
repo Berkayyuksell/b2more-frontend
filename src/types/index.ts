@@ -99,6 +99,7 @@ export interface SiteSetting {
   image_play_store?: string;
   image_app_store?: string;
   theme_logo: string;
+  theme_favicon_logo?: string;
   theme_footer_logo: string;
   image_confirm?: string;
   social_media_facebook?: string;
@@ -301,6 +302,7 @@ export interface OutletAddress {
   email: string;
   phone: string;
   country_code: string;
+  country?: string;
   city: string;
   state: string;
   zip_code: string;
@@ -368,10 +370,17 @@ export type WishlistItem = Product;
 
 export interface ReturnOrder {
   id: number;
-  order_serial_no: string;
-  return_status: number;
+  order_serial_no?: string;
+  reference_no?: string;
+  return_status?: number;
   total: number;
-  created_at: string;
+  total_currency_price?: string;
+  total_amount_price?: string;
+  total_currency?: string;
+  created_at?: string;
+  converted_date?: string;
+  date?: string;
+  reason?: string;
 }
 
 export interface ReturnReason {

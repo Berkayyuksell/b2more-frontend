@@ -94,7 +94,7 @@ export function OnlineOrderShowContent({ id }: { id: string }) {
     load();
     adminSettingsApi.company
       .get()
-      .then((res) => setCompany((res.data || null) as SiteSetting))
+      .then((res) => setCompany((res.data || null) as unknown as SiteSetting))
       .catch(() => setCompany(null));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
@@ -250,8 +250,8 @@ export function OnlineOrderShowContent({ id }: { id: string }) {
               <li>
                 Para Birimi:{" "}
                 <span className="text-heading font-semibold">
-                  {order.currency_code}
-                  {order.currency_symbol ? ` (${order.currency_symbol})` : ""}
+                  {String(order.currency_code ?? "")}
+                  {order.currency_symbol ? ` (${String(order.currency_symbol)})` : ""}
                 </span>
               </li>
             </ul>

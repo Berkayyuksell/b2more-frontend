@@ -31,7 +31,16 @@ type SliderRow = Record<string, unknown> & {
   category?: { id: number; option?: string; name?: string } | null;
 };
 
-const DEFAULT_FORM = {
+type SliderForm = {
+  title: string;
+  link: string;
+  description: string;
+  status: number;
+  is_mobile: number;
+  category_id: string;
+};
+
+const DEFAULT_FORM: SliderForm = {
   title: "",
   link: "",
   description: "",

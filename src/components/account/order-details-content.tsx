@@ -309,7 +309,7 @@ export function OrderDetailsContent({ orderId }: OrderDetailsContentProps) {
                           <span className="text-sm font-semibold capitalize w-28 flex-shrink-0">
                             {t("label.order_type")}:
                           </span>
-                          <span className="text-sm capitalize">{orderTypeLabel(order.order_type)}</span>
+                          <span className="text-sm capitalize">{orderTypeLabel(order.order_type ?? 0)}</span>
                         </li>
                         <li className="flex flex-wrap sm:flex-nowrap gap-2">
                           <span className="text-sm font-semibold capitalize w-28 flex-shrink-0">

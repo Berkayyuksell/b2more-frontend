@@ -44,7 +44,16 @@ type LangImageState = {
   hasNew: boolean;
 };
 
-const DEFAULT_FORM = {
+type CategoryForm = {
+  name: string;
+  description: string;
+  parent_id: string | number;
+  status: number;
+  limit_status: number;
+  order: number;
+};
+
+const DEFAULT_FORM: CategoryForm = {
   name: "",
   description: "",
   parent_id: "" as string | number,
@@ -278,7 +287,9 @@ export function ProductCategoriesPage() {
     const fd = new FormData();
     fd.append("file", file);
     try {
-      const res = await adminProductCategoryApi.importTranslations(fd);
+      const res = (await adminProductCategoryApi.importTranslations(fd)) as {
+        data?: { updated?: number };
+      };
       const updated = (res.data as { updated?: number })?.updated ?? 0;
       toast.success(`${updated} çeviri güncellendi`);
       setCsvImportOpen(false);
@@ -305,7 +316,9 @@ export function ProductCategoriesPage() {
     fd.append("image", state.file);
 
     try {
-      const res = await adminProductCategoryApi.changeLangImage(editId, fd);
+      const res = (await adminProductCategoryApi.changeLangImage(editId, fd)) as {
+        data?: CategoryRow;
+      };
       toast.success("Görsel güncellendi");
       const updated = (res.data as CategoryRow)?.lang_images?.find((i) => i.language_id === langId);
       setLangImageStates((prev) => ({
